@@ -40,13 +40,15 @@ $(document).ready(function(){
     },
     
     showCoucheets : function(coucheets){
-        var list_html = "";
+        var $list = $("#coucheets");
+        $list.empty();
         $(Couchitter.sortByCreatedAt(coucheets)).each(function(index, coucheet){
           var date = new Date(coucheet.value.createdAt);
-          list_html += "<li><b>" + coucheet.value.user + ":</b> " + coucheet.value.value + " - " + date.toLocaleDateString() + " " + date.toLocaleTimeString()  + "</li>";
+          var $li = $("<li>");
+          $("<b>").text(coucheet.value.user + ":").appendTo($li);
+          $li.append(document.createTextNode(" " + coucheet.value.value + " - " + date.toLocaleDateString() + " " + date.toLocaleTimeString()));
+          $list.append($li);
         });
-        
-        $("#coucheets").html(list_html);
     },
     
     showPleaseLoginMessage : function(){
@@ -64,17 +66,18 @@ $(document).ready(function(){
       $.jcouch.getDocument({path : "_design/couchitter/_view/byDocType?key=\"" + Couchitter._docTypes.followee +"\""}, 
       function(data){
         var followees = Couchitter.sortByCreatedAt(data.rows);
-        var list_html = "";
+        var $list = $("#followees");
+        $list.empty();
         $(followees).each(function(index, followee){
-          list_html += "<li>" + followee.value.value + "</li>"
+          var $li = $("<li>").text(followee.value.value);
+          $list.append($li);
         });
-        $("#followees").html(list_html);
       });
     },
     
     afterLogin : function(){
       $.jcouch.getLoggedInUser(function(name){
-        Couchitter.loggedInUser = window.location.hostname;
+        Couchitter.loggedInUser = name;
         $("#login").fadeOut(function(){ $("#login").html("Welcome " + name + " !!"); $("#login").fadeIn(); });
         Couchitter.refreshMyFollowees();
         Couchitter.updateMyReplications();

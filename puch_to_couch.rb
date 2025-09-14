@@ -66,7 +66,7 @@ end
 create_database
 push_design_doc({
   :attachments => [["javascripts/jquery.js", "text/javascript"], ["javascripts/jcouchquery.js", "text/javascript"],
-                   ["javascripts/couchitter.js", "text/javascript"], ["stylesheets/couchitter.css", "text/javascript"],
+                   ["javascripts/couchitter.js", "text/javascript"], ["stylesheets/couchitter.css", "text/css"],
                     ["index.html", "text/html"]],
   :views => "views.yml",
   :filters => "filters.yml"
